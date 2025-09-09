@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://bv7ypovklhmcr"]
+
+[ext_resource type="Material" uid="uid://x6byryce2vlf" path="res://Materials/green.tres" id="1_a0tk4"]
+[ext_resource type="Script" uid="uid://bu7pvkva10b1h" path="res://Scripts/CharacterController.gd" id="1_a202f"]
+[ext_resource type="Material" uid="uid://c7lkbpfw6a23v" path="res://Materials/red.tres" id="2_r3fl7"]
+
+[sub_resource type="Environment" id="Environment_4xowi"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_a202f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a0tk4"]
+size = Vector3(100, 0.1, 100)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_r3fl7"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4xowi")
+camera_attributes = SubResource("CameraAttributesPractical_a202f")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.57101, 14.8855)
+material_override = ExtResource("2_r3fl7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, -0.690201, 0.723618, 0, -0.723618, -0.690201, 0, 2.03093, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="WorldEnvironment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+
+[node name="Floor" type="CSGBox3D" parent="WorldEnvironment/StaticBody3D"]
+material_override = ExtResource("1_a0tk4")
+size = Vector3(100, 0.1, 100)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEnvironment/StaticBody3D"]
+shape = SubResource("BoxShape3D_a0tk4")
+
+[node name="Character" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.53065, 0)
+script = ExtResource("1_a202f")
+
+[node name="Camera3D" type="Camera3D" parent="Character"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1.6, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Character"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16433, 0)
+shape = SubResource("CapsuleShape3D_r3fl7")
